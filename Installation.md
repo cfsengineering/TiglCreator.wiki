@@ -21,5 +21,18 @@ eg:
 
 # Install for Archlinux
 
-Install oce 17.2 and patch it. 
-download https://github.com/tpaviot/oce/releases/tag/OCE-0.17.2
+## Install oce 17.2 and patch it. 
+1. Download the source https://github.com/tpaviot/oce/releases/tag/OCE-0.17.2    
+2. Patch it with https://github.com/DLR-SC/tigl/blob/cpacs_3/patches/oce-0.17/fix-geomapi_extremacurvecurve.patch      
+3. Build the library with the following options (default ones):      
+`cmake -DOCE_BUILD_SHARED_LIB=ON \`    
+    `-DOCE_DATAEXCHANGE=ON \`    
+    `-DOCE_DRAW=OFF \`    
+    `-DOCE_INSTALL_PREFIX=/usr/local \`    
+    `-OCE_MODEL=ON \`    
+    `-OCE_MULTITHREAD_LIBRARY=NONE \`     
+    `-OCE_OCAF=ON \`    
+    `-OCE_VISUALISATION=ON \`    
+    `-OCE_WITH_FREEIMAGE=OFF \`    
+    `-OCE_WITH_GL2PS=OFF \`    
+    `..`    
