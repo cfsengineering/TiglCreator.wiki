@@ -23,6 +23,9 @@ For the moment, there are some tricks to build the python python api. Especially
    eg: edit the FindPythonOCC.cmake file has follow:  
   `FIND_PATH(PythonOCC_SOURCE_DIR NAMES src/SWIG_files/wrapper/Standard.i PATHS /opt/anaconda3/envs/tigl/src/pythonocc-core/ `
 4. Set the cmake option: `TIGL_BINDINGS_PYTHON_INTERNAL=ON`
+5. Create a new conda env with the same parameters has the one containing the pythonocc-core library
+6. Copy all the file of the build to the new conda env 
+
 
 
 # Install for Archlinux
