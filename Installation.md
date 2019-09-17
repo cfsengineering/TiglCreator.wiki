@@ -15,8 +15,14 @@ eg:
 `cp -rf install/* /usr/local/`  
 
 # Create internal python wrapper
-
-`cmake -DCMAKE_INSTALL_PREFIX=install -DTIGL_BINDINGS_PYTHON_INTERNAL=ON ..`
+For the moment, there are some tricks to build the python python api. Especially because the pythonOCC core is hard to set correctly. 
+1. Install anaconda
+2. Install tigl3 in anaconda   
+   `conda install tigl3 -c dlr-sc`
+3. Add the path of pythonocc-core of this anaconda env to the cmake path.  
+   eg: edit the FindPythonOCC.cmake file has follow:  
+  `FIND_PATH(PythonOCC_SOURCE_DIR NAMES src/SWIG_files/wrapper/Standard.i PATHS /opt/anaconda3/envs/tigl/src/pythonocc-core/ `
+4. Set the cmake option: `TIGL_BINDINGS_PYTHON_INTERNAL=ON`
 
 
 # Install for Archlinux
