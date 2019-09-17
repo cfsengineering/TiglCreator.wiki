@@ -17,3 +17,9 @@ eg:
 # Create internal python wrapper
 
 `cmake -DCMAKE_INSTALL_PREFIX=install -DTIGL_BINDINGS_PYTHON_INTERNAL=ON ..`
+
+
+# Install for Archlinux
+
+Install oce 17.2 and patch it. 
+download https://github.com/tpaviot/oce/releases/tag/OCE-0.17.2
