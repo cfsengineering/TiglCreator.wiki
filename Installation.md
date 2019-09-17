@@ -24,8 +24,14 @@ For the moment, there are some tricks to build the python python api. Especially
   `FIND_PATH(PythonOCC_SOURCE_DIR NAMES src/SWIG_files/wrapper/Standard.i PATHS /opt/anaconda3/envs/tigl/src/pythonocc-core/ `
 4. Set the cmake option: `TIGL_BINDINGS_PYTHON_INTERNAL=ON`
 5. Create a new conda env with the same parameters has the one containing the pythonocc-core library
-6. Copy all the file of the build to the new conda env 
-
+6. Copy all the file of the build to the new conda env. For exemple, this script try to do this: 
+`#! /bin/bash`    
+`BUILD_DIR="path_to_build"`    
+`CONDA_DIR="path_to_env"`     
+`echo "We will try to move the build internal tigl python api to conda env "`    
+`cp  $BUILD_DIR/bindings/python_internal/*.py $CONDA_DIR/lib/python3.6/site-packages/tigl3/`    
+`cp  $BUILD_DIR/bindings/python_internal/*.so $CONDA_DIR/lib/python3.6/site-packages/tigl3/`    
+`cp  $BUILD_DIR/lib/* $CONDA_DIR/lib`    
 
 
 # Install for Archlinux
