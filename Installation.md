@@ -22,9 +22,13 @@ For the moment, there are some tricks to build the python python api. Especially
 3. Add the path of pythonocc-core of this anaconda env to the cmake path.  
    eg: edit the FindPythonOCC.cmake file has follow:  
   `FIND_PATH(PythonOCC_SOURCE_DIR NAMES src/SWIG_files/wrapper/Standard.i PATHS /opt/anaconda3/envs/tigl/src/pythonocc-core/ `
+4. Set the tixi used to build to be the tixi used by the anaconda env.     
+   eg (replace the tixi search in the CMake main file ) :     
+  `FIND_PATH(TIXI_PATH NAMES "tixi3-config.cmake" PATHS "/opt/anaconda3/envs/tixi/lib/tixi3/" )`    
+  `find_package( tixi3 3.0.3 REQUIRED CONFIG PATHS "${TIXI_PATH}" NO_DEFAULT_PATH )`    
 4. Set the cmake option: `TIGL_BINDINGS_PYTHON_INTERNAL=ON`
 5. Create a new conda env with the same parameters has the one containing the pythonocc-core library
-6. Copy all the file of the build to the new conda env. For exemple, this script try to do this:     
+6. Copy all the file of the build to the new conda env. For exemple, this script try to do this:       
 `#! /bin/bash`    
 `BUILD_DIR="path_to_build"`    
 `CONDA_DIR="path_to_env"`     
